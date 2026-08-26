@@ -71,16 +71,6 @@ python -m pytest
 
 or `just test`.
 
-## Coverage notes
-
-The parser intentionally covers a subset of Solidity. Unsupported constructs
-(such as tuple destructuring in declarations) produce a parse error rather
-than a wrong AST. The detectors use the same heuristics as classic tools
-(Slither, Mythril, Oyente): reentrancy detection relies on
-checks-effects-interactions ordering, overflow detection is version-aware,
-and access-control checks look for `onlyOwner`-style modifiers or
-`msg.sender` guards.
-
 ## Legal and ethical notice
 
 This tool is for **defensive education and audit practice**. Only audit
