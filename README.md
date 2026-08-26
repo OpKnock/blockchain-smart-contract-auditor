@@ -1,28 +1,19 @@
 # Blockchain Smart Contract Auditor
 
-A **static-analysis security auditor** for a subset of Solidity. It ships a
-hand-rolled lexer and recursive-descent parser (no external compiler
-required), six classic vulnerability detectors, a severity scorer, and
-Markdown/JSON audit reports — everything runs offline.
+A static-analysis security auditor for Solidity. It ships a hand-rolled lexer and recursive-descent parser (no external compiler required), six classic vulnerability detectors, a severity scorer, and Markdown/JSON audit reports — everything runs offline.
 
 ## Features
 
-- **Hand-rolled lexer + parser** — tokenizes and parses a practical Solidity
-  subset: pragmas, contracts/interfaces/libraries, state variables, functions,
-  constructors, modifiers, events, and the statement/expression forms used by
-  the detectors (including `call{value: ...}` syntax).
+- **Hand-rolled lexer + parser** — tokenizes and parses a practical Solidity subset: pragmas, contracts/interfaces/libraries, state variables, functions, constructors, modifiers, events, and the statement/expression forms used by the detectors (including `call{value: ...}` syntax).
 - **Vulnerability detectors**
   - Reentrancy (external call before state write — checks-effects-interactions)
   - Integer overflow/underflow (unchecked arithmetic under pre-0.8 pragmas)
   - Unchecked `send()` results
   - `tx.origin`-based authorization
-  - Visibility/access-control issues (implicit visibility, unguarded
-    state-mutating public functions)
+  - Visibility/access-control issues (implicit visibility, unguarded state-mutating public functions)
   - Hardcoded credentials (API keys, private-key material, secrets)
-- **Severity scoring** — critical/high/medium/low weights and an overall risk
-  score.
-- **Reports** — human-readable Markdown plus machine-readable JSON with code
-  snippets and remediation guidance.
+- **Severity scoring** — critical/high/medium/low weights and an overall risk score.
+- **Reports** — human-readable Markdown plus machine-readable JSON with code snippets and remediation guidance.
 - **Zero dependencies** — pure standard library; tests run fully offline.
 
 ## Install
@@ -73,8 +64,4 @@ or `just test`.
 
 ## Legal and ethical notice
 
-This tool is for **defensive education and audit practice**. Only audit
-contracts you own or are explicitly authorized to review. Static analysis
-finds many common issues but cannot prove a contract is safe: complex logic
-flaws still require manual review by professional auditors, and real
-deployments should undergo formal verification where assets are at stake.
+This tool is for **defensive education and audit practice**. Only audit contracts you own or are explicitly authorized to review. Static analysis finds many common issues but cannot prove a contract is safe: complex logic flaws still require manual review by professional auditors, and real deployments should undergo formal verification where assets are at stake.
